@@ -8,78 +8,90 @@ This repo hosts **downloads and release notes only**. There's no source code her
 ## Download
 
 Grab the latest build from [Releases](../../releases/latest):
-`SongSorter.zip` for Windows, `SongSorter.tar.gz` for Linux.
+
+| File | For |
+|---|---|
+| `SongSorter-app.zip` | Windows |
+| `SongSorter-app-x86_64.AppImage` | Linux, updates itself |
+| `SongSorter-app-linux-x86_64.tar.gz` | Linux, tells you when there is an update |
+| `SongSorter.zip`, `SongSorter.tar.gz` | version 5.1.0, only for moving from 5.x |
 
 ## Requirements
 
-- Windows 10 or 11, 64-bit, **or** a 64-bit desktop Linux with GTK 3.
-- Nothing else. Java is bundled inside the app.
-- The two downloads are separate: the Windows zip won't run on Linux, and the
-  other way round.
+- Windows 10 or 11, 64-bit, **or** a 64-bit desktop Linux.
+- Nothing else to install. It doesn't need Java.
+
+## Coming from Song Sorter 5
+
+**Windows.** Don't download anything. You update twice, inside the app. Open Song Sorter and
+take the update: it says 6, but this first one brings 5.1.0. 5.1.0 then offers 6: take that
+too. It moves every collection to the new app, then opens it. This can take a minute with no
+window: don't open Song Sorter meanwhile. The move can't be undone. If it fails, 5.1.0 says so
+and opens as before, with nothing lost.
+
+**Linux.** Close Song Sorter. In the folder that holds your `SongSorter` folder, run
+`tar -xzf SongSorter.tar.gz` (5.1.0): it replaces the program and leaves your `data`. Open it
+and press **Move**. Then download the AppImage and run it: it brings your collection in.
+
+**On 4.9, and it says Song Sorter is open in another window?** It isn't: 4.9 can't
+update itself until one line is added. Close Song Sorter. Open
+`%LOCALAPPDATA%\Programs\SongSorter\app\SongSorter.cfg` in Notepad, and under the
+line `[Application]` add the line `win.norestart=true`. Save, open Song Sorter and
+press **Update and Restart**.
 
 ## Running it on Windows
 
-1. Right-click the zip → **Extract All**, and put the folder anywhere — Desktop,
-   a USB stick, wherever.
-2. Open the `SongSorter` folder and double-click `SongSorter.exe`.
-3. Windows will likely show a **“Windows protected your PC”** SmartScreen
-   warning. That's expected: the app isn't code-signed (certificates cost money,
+1. Open `SongSorter-app.zip` and run `SongSorter.exe`.
+2. Windows will likely show a **“Windows protected your PC”** SmartScreen
+   warning. That's expected: the app has no Windows certificate (they cost money,
    and this is a free personal project). Click **More info → Run anyway**.
+3. Click **Install**. Song Sorter installs for you alone, in your user folder, with
+   no admin rights. It adds itself to the Start menu, to the desktop if you leave that
+   ticked, and to **Settings › Apps**, where you can uninstall it.
+4. The first window offers **Clean Up**, which moves the download to the Recycle Bin.
 
-No installer, no admin rights, and nothing is written outside that folder.
+Lost a shortcut? Run the download again: it puts it back.
+
+**Just trying it?** **Try Without Installing** runs it from its folder with its own
+collection, empty or copied from your installed one, and never installs. A
+`portable.txt` beside the exe marks it; delete that to install.
 
 ## Running it on Linux
 
+Nothing is installed; put the file anywhere.
+
 ```
-tar xzf SongSorter.tar.gz
-./SongSorter/bin/SongSorter
+chmod +x SongSorter-app-x86_64.AppImage
+./SongSorter-app-x86_64.AppImage
 ```
 
-Put the folder anywhere; nothing is installed.
-
-- **Unpack with `tar`**, not a graphical tool that re-zips the archive. If the
-  launcher says *permission denied*, that's what happened:
-  `chmod +x SongSorter/bin/SongSorter` fixes it.
-- **The app needs GTK 3**, which nearly every desktop Linux has. If it exits
-  complaining about a missing library, install it — on Debian/Ubuntu,
-  `sudo apt install libgtk-3-0 libxtst6`.
-- **Signing in:** the app tries to open your browser and always shows the sign-in
-  link in a window you can copy it from. If no browser opens, paste the link in
-  yourself.
+Or unpack `SongSorter-app-linux-x86_64.tar.gz` and run the `SongSorter` in it.
 
 ## Your data
 
-Everything you do (rankings, groups, Boop and so on) is saved in a `data` folder
-inside `SongSorter`, next to `SongSorter.exe` on Windows. It's the same place
-whichever directory you start the app from.
+Everything you do (rankings, groups, Boop and so on) is saved in your collection:
 
-**From 4.8 on, Windows copies update themselves.** A few seconds after it
-opens, Song Sorter says when a new version is out. **Update and Restart**
-downloads it, and the app closes and opens again on it. **Later** leaves an
-**Update** button on the bottom bar. Your `data` folder stays as it is, and a
-copy of it from before each update is kept in `backups`.
+- **Windows:** `%LOCALAPPDATA%\SongSorter\Collections\Main`
+- **Linux:** `~/.local/share/SongSorter/Collections`
 
-To upgrade by hand on Windows (and from any version before 4.8):
+**Settings › App** opens the folder. Two services or two people can each have a collection
+(**Settings › App › Collections › New**). One is open at a time. Updating, repairing or
+uninstalling never touches them unless you ask.
 
-1. **Close Song Sorter.** Windows can't overwrite a running program, and the
-   upgrade stops partway if you skip this.
-2. Download the new release and **Extract All**. You get a folder called
-   `SongSorter`.
-3. Drag it into the folder that holds your current `SongSorter`. Say yes to
-   merging, then **Replace the files in the destination**.
+Each time it opens, Song Sorter copies your rankings and settings into the collection's
+`safety` folder, keeping the last ten. If a file gets damaged, the app puts back the newest
+good copy and tells you.
 
-That's it. `data` isn't part of the download, so nothing you've ranked is
-touched, and shortcuts and taskbar pins still work.
-
-If a version misbehaves after upgrading that way, extract it into a fresh folder
-instead and copy your old `data` folder across.
+**It updates itself** (Windows, and the AppImage). A few seconds after it opens, Song Sorter
+says when a new version is out. **Update and Restart** swaps it in and opens again. **Later**
+leaves an **Update** button on the bottom bar. A copy of each collection is kept first. Every
+download is signed, and an update that isn't signed is refused.
 
 ## Connecting a music service
 
 Song Sorter ranks songs without one, but importing and publishing playlists needs
-Spotify or YouTube Music. **One collection uses one service**, so a YouTube
-collection lives in its own `data` folder. The **Account** tab is where you sign
-in, and if credentials are missing it shows the exact folder to put them in.
+Spotify or YouTube Music. **One collection uses one service**; **Settings ▸
+Account** is where you log in and switch.
 
 ### Spotify
 
@@ -87,37 +99,37 @@ The public download doesn't include Spotify keys. Either:
 
 - ask for a copy that's set up for you (your Spotify account also has to be
   added on the developer side while the app is in early access), or
-- create your own app at the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
-  and follow `spotify_credentials.properties.example` in the `data` folder.
+- create your own app at the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard),
+  with the redirect URI `http://127.0.0.1:8888/callback`. Then in Song Sorter, **Settings ▸
+  Account ▸ Spotify ▸ Set Up** takes its Client ID and Client secret.
 
-You always log in with **your own** Spotify account. The login is saved on your
-machine and is never part of a download.
+You always log in with **your own** Spotify account. The login is kept by Windows (on
+Linux, in your collection's folder) and is never part of a download.
 
-**Playing songs.** The ▶ buttons change the track on whatever device Spotify is
-already playing on — your phone, your desktop app, wherever. They need:
-
-- **Spotify Premium** on your account; Spotify doesn't allow playback control on
-  free accounts.
-- **Something already playing.** Start any track first. If nothing is playing,
-  the app says so and lists the devices it can see.
+**Playing songs.** Song Sorter plays through whatever device Spotify is already
+playing on: your phone, your desktop app, wherever. It needs **Spotify Premium**, and
+**something already playing**: start any track first.
 
 If Spotify won't start a song directly, the app plays it through a private
-playlist called **Song Sorter Now Playing**, and tells you once when it makes it.
+playlist called **Song Sorter Now Playing**.
 
 ### YouTube Music
 
 You need a free Google Cloud project with **YouTube Data API v3** enabled,
 yourself added as a test user on the consent screen, and an OAuth client of type
-**Desktop app**. Save the JSON file Google gives you as
-`data/youtube_credentials.json` and restart. `youtube_credentials.properties.example`
-in the `data` folder walks through the same steps.
+**Desktop app**. **Settings ▸ Account ▸ YouTube Music ▸ Set Up** takes its client ID and
+client secret.
 
-- Google expires the sign-in after **seven days** while the consent screen is in
-  Testing. The app says so and offers to sign in again.
+- Google expires the login after **seven days** while the consent screen is in
+  Testing. The app says so and offers to log in again.
 - There's a **daily budget** of 10,000 units. Reading is nearly free; adding or
-  moving one song costs 50. The Account tab shows what's left, and an update that
-  wouldn't fit is refused before anything changes.
-- Playing songs from inside the app is Spotify-only for now.
+  moving one song costs 50. An update says what each playlist costs before it writes.
+- Playing songs from inside the app is Spotify-only.
+
+## Font
+
+The app draws in [Figtree](https://github.com/erikdkennedy/figtree), by Erik
+Kennedy, under the SIL Open Font License 1.1.
 
 ## Found a bug, or have feedback?
 
@@ -126,3 +138,5 @@ Open an issue on this repo's [Issues](../../issues) tab.
 ## What's new
 
 See [Releases](../../releases) for version history.
+
+[![Made with Slint](https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-whitebg.png)](https://slint.dev)
